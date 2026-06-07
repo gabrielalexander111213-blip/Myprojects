@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Liquid Glass Links</title>
+    <style>
+        /* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Elemen "Liquid" di Background */
+.liquid-blob {
+    position: absolute;
+    background: linear-gradient(45deg, #ff007f, #7928ca);
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0.6;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.blob1 { width: 300px; height: 300px; top: -50px; left: -50px; }
+.blob2 { 
+    width: 400px; height: 400px; bottom: -100px; right: -50px; 
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(50px) scale(1.2); }
+}
+
+/* Container Utama Glassmorphism */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    margin: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+/* Profile Section */
+.profile-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    object-fit: cover;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.tagline {
+    color: #00f2fe;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Links Buttons - BAGIAN UTAMA BIAR RAPI DI HP */
+.links-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left; /* Teks otomatis rata kiri saat patah baris */
+    padding: 16px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.link-icon { 
+    font-size: 1.25rem; 
+    margin-right: 15px; 
+    flex-shrink: 0; /* Emoji aman, gak bakal gepeng */
+}
+
+.link-text {
+    line-height: 1.3;
+}
+
+.link-card::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: 0.5s;
+}
+
+.link-card:hover::before { left: 100%; }
+
+.link-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2);
+    color: #00f2fe;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+/* Panel Admin Mode Pop-up (Bisa di-scroll di HP) */
+.admin-toggle {
+    margin-top: 15px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.admin-panel {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: rgba(15, 23, 42, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    z-index: 10;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    color: white;
+    text-align: left;
+}
+
+.admin-panel h3 { margin-bottom: 15px; font-size: 1.1rem; color: #00f2fe; text-align: center; }
+.admin-panel label { font-size: 0.8rem; color: #aaa; display: block; margin-top: 12px; }
+
+.link-edit-group {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px;
+    border-radius: 12px;
+    margin-top: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.input-row { display: flex; gap: 8px; margin-top: 4px; }
+
+.admin-panel input {
+    width: 100%; padding: 8px 12px; margin-top: 4px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; color: white; font-size: 0.9rem;
+}
+
+.input-emoji { width: 50px !important; text-align: center; }
+
+.admin-panel button {
+    width: 100%; padding: 12px; margin-top: 20px;
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    border: none; border-radius: 8px; color: #0f172a; font-weight: bold; cursor: pointer;
+    font-size: 0.95rem;
+}
+</style>
+</head>
+<body>
+
+    <div class="liquid-blob blob1"></div>
+    <div class="liquid-blob blob2"></div>
+
+   <div class="container">
+    <div style="position: relative; display: inline-block; cursor: pointer;" onclick="bukaGaleri()">
+        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=creative" alt="Profile" class="profile-img" id="display-img">
+        <div style="color: rgba(255,255,255,0.6); font-size: 0.7rem; margin-top: -10px; margin-bottom: 15px;">My Projects</div>
+    </div>
+    
+    <input type="file" id="input-galeri-hidden" accept="image/*" style="display: none;" onchange="prosesFotoGaleri(this)">
+
+    <h1 id="display-name">Gabriel</h1>
+    <div class="tagline" id="display-tagline">Creative Digital Project</div>
+
+    <div class="links-wrapper" id="links-container">
+        </div>
+
+    <div class="footer"></div>
+   <div class="footer">
+    FUTURE CREATIVE DESIGNER © 2026 
+    <span class="rahasia-admin" onclick="toggleAdminPanel()">.</span>
+</div>
+
+    <div class="admin-panel" id="adminPanel">
+        <h3>⚙️ Edit Profil & Konten Link</h3>
+        
+        <label>URL Foto Profil (Link Gambar)</label>
+        <input type="text" id="input-img">
+
+        <label>Nama Display</label>
+        <input type="text" id="input-name">
+
+        <label>Tagline / Bio</label>
+        <input type="text" id="input-tagline">
+
+        <hr style="margin-top:20px; border-color: rgba(255,255,255,0.1);">
+        <p style="font-weight: bold; color: #ff007f; font-size: 0.85rem; margin-top: 10px;">PENGATURAN TOMBOL LINK:</p>
+
+        <div class="link-edit-group">
+            <span style="font-size: 0.85rem; font-weight: bold; color: #00f2fe;">Tombol 1</span>
+            <div class="input-row">
+                <input type="text" id="emoji-1" class="input-emoji" placeholder="Icon">
+                <input type="text" id="title-1" placeholder="Judul Link Baru">
+            </div>
+            <input type="text" id="url-1" placeholder="URL Target (Link)">
+        </div>
+
+        <div class="link-edit-group">
+            <span style="font-size: 0.85rem; font-weight: bold; color: #00f2fe;">Tombol 2</span>
+            <div class="input-row">
+                <input type="text" id="emoji-2" class="input-emoji" placeholder="Icon">
+                <input type="text" id="title-2" placeholder="Judul Link Baru">
+            </div>
+            <input type="text" id="url-2" placeholder="URL Target (Link)">
+        </div>
+
+        <div class="link-edit-group">
+            <span style="font-size: 0.85rem; font-weight: bold; color: #00f2fe;">Tombol 3</span>
+            <div class="input-row">
+                <input type="text" id="emoji-3" class="input-emoji" placeholder="Icon">
+                <input type="text" id="title-3" placeholder="Judul Link Baru">
+            </div>
+            <input type="text" id="url-3" placeholder="URL Target (Link)">
+        </div>
+
+        <button onclick="saveData()">Simpan Perubahan</button>
+    </div>
+
+    <script>
+        // Data Awal Bawaan Saat Web Pertama Dibuka
+const defaultData = {
+    name: "Gabriel",
+    tagline: "Creative Digital Project",
+    img: "https://api.dicebear.com/7.x/bottts/svg?seed=creative",
+    links: [
+        { title: "Coming", icon: "💧", url: "#" },
+        { title: "Calculator-liquid glass style", icon: "🧮", url: "#" },
+        { title: "Weather-Web", icon: "🌍", url: "#" }
+    ]
+};
+
+// Fungsi memproses data dan nampilin ke layar
+function renderWeb() {
+    const data = JSON.parse(localStorage.getItem('liquidLinkData')) || defaultData;
+    
+    document.getElementById('display-name').innerText = data.name;
+    document.getElementById('display-tagline').innerText = data.tagline;
+    document.getElementById('display-img').src = data.img;
+
+    // Masukin data ke kolom input admin panel (Biar sinkron)
+    document.getElementById('input-name').value = data.name;
+    document.getElementById('input-tagline').value = data.tagline;
+    document.getElementById('input-img').value = data.img;
+
+    // Masukin data tombol ke kolom edit masing-masing
+    for (let i = 0; i < 3; i++) {
+        document.getElementById(`emoji-${i+1}`).value = data.links[i].icon;
+        document.getElementById(`title-${i+1}`).value = data.links[i].title;
+        document.getElementById(`url-${i+1}`).value = data.links[i].url;
+    }
+
+    // Gambar ulang tombol link ke halaman utama
+    const container = document.getElementById('links-container');
+    container.innerHTML = '';
+    data.links.forEach(link => {
+        container.innerHTML += `
+            <a href="${link.url}" target="_blank" class="link-card">
+                <span class="link-icon">${link.icon}</span>
+                <span class="link-text">${link.title}</span>
+            </a>
+        `;
+    });
+}
+
+// ========================================================
+// TIM FITUR BARU: UTK AKSES GALERI LANGSUNG LEWAT FOTO PROFIL
+// ========================================================
+
+// 1. Memicu input file tersembunyi biar galeri HP kebuka
+function bukaGaleri() {
+    document.getElementById('input-galeri-hidden').click();
+}
+
+// 2. Membaca foto yang dipilih dari galeri dan mengubahnya jadi teks (Base64) agar bisa disimpan
+function prosesFotoGaleri(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            const fotoBase64 = e.target.result;
+            
+            // Ambil data lama yang ada di localstorage
+            const data = JSON.parse(localStorage.getItem('liquidLinkData')) || defaultData;
+            
+            // Ganti bagian gambar profilnya aja dengan foto galeri baru
+            data.img = fotoBase64;
+            
+            // Simpan kembali ke memory browser
+            localStorage.setItem('liquidLinkData', JSON.stringify(data));
+            
+            // Render ulang tampilan web biar langsung berubah fotonya
+            renderWeb();
+            alert('Foto profil berhasil diganti langsung dari galeri, bro!');
+        };
+        
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// ========================================================
+
+function toggleAdminPanel() {
+    const panel = document.getElementById('adminPanel');
+    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+}
+
+// Fungsi Mengambil Ketikan Baru & Menyimpannya ke Browser
+function saveData() {
+    // Kita cek dulu foto profil saat ini apa (biar kalau ganti teks, foto galerinya gak hilang)
+    const currentImg = document.getElementById('display-img').src;
+
+    const updatedData = {
+        name: document.getElementById('input-name').value,
+        tagline: document.getElementById('input-tagline').value,
+        img: document.getElementById('input-img').value || currentImg, // pake input url atau foto galeri yg aktif
+        links: [
+            { 
+                title: document.getElementById('title-1').value, 
+                icon: document.getElementById('emoji-1').value, 
+                url: document.getElementById('url-1').value 
+            },
+            { 
+                title: document.getElementById('title-2').value, 
+                icon: document.getElementById('emoji-2').value, 
+                url: document.getElementById('url-2').value 
+            },
+            { 
+                title: document.getElementById('title-3').value, 
+                icon: document.getElementById('emoji-3').value, 
+                url: document.getElementById('url-3').value 
+            }
+        ]
+    };
+
+    localStorage.setItem('liquidLinkData', JSON.stringify(updatedData));
+    renderWeb();
+    toggleAdminPanel();
+    alert('Sukses di-fix, bro!');
+}
+
+window.onload = renderWeb;
+
+    </script>
+</body>
+</html>
